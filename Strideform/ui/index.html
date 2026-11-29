@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d26">
+  <title>Strideform · Speed predictor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102d26'/%3E%3Cpath d='m7 22 6-12h4l-6 12zm7 0 6-12h5l-6 12z' fill='%23c7ec86'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+  <script src="/data.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to predictor</a>
+  <header class="masthead">
+    <div class="nav-inner">
+      <a href="#workspace" class="brand" aria-label="Strideform predictor">
+        <svg viewBox="0 0 32 28" width="31" height="28" aria-hidden="true"><path fill="currentColor" d="M1 23 12 4h6L7 23zm10 0L22 4h7L18 23z"/></svg>
+        Strideform
+      </a>
+      <nav aria-label="Workspace">
+        <a class="nav-link active" href="#workspace" aria-current="page">Predictor</a>
+        <button id="open-data" class="nav-link" type="button">Dataset</button>
+        <button id="open-notes" class="nav-link" type="button">Model notes</button>
+      </nav>
+    </div>
+  </header>
+  <main id="workspace" class="workspace">
+    <section class="page-intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Speed predictor</h1>
+        <p id="intro-text">Estimate flying 30 m speed from the knee angle at first ground contact.</p>
+      </div>
+      <label class="target-control" for="target-select">Prediction target
+        <span class="select-wrap"><select id="target-select">
+          <option value="speed">Flying 30 m speed</option>
+          <option value="knee2">Knee reading 2</option>
+          <option value="knee3">Knee reading 3</option>
+          <option value="knee4">Knee reading 4</option>
+          <option value="knee5">Knee reading 5</option>
+        </select></span>
+      </label>
+    </section>
+    <div id="load-error" class="notice" hidden><span></span><button id="retry-data" type="button" class="text-button">Retry</button></div>
+    <div class="predict-grid">
+      <section aria-labelledby="inputs-title" class="panel input-panel">
+        <div class="panel-title-row">
+          <h2 id="inputs-title">Contact angle</h2>
+          <button type="button" class="reset" id="reset-inputs" title="Reset prediction inputs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 .9 6.4M4 4v6h6"/></svg>Reset
+          </button>
+        </div>
+        <div class="angle-figure" aria-hidden="true">
+          <svg id="leg-figure" viewBox="0 0 330 148" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="angle-controls">
+          <label for="angle">First-contact knee angle</label>
+          <div class="angle-number"><input id="angle" type="number" step="any" inputmode="decimal" value="152" aria-describedby="angle-hint range-hint"><span aria-hidden="true">°</span></div>
+        </div>
+        <input id="angle-range" type="range" min="0" max="180" step="0.1" value="152" aria-label="First-contact knee angle in degrees" disabled>
+        <div class="range-labels" id="range-hint"><span id="range-start">—</span><span>Observed range</span><span id="range-end">—</span></div>
+        <p id="angle-hint" class="small-note">The model uses the dataset’s “knee 1” reading as the first-contact angle.</p>
+        <details class="extra-fields" id="extra-fields">
+          <summary>Additional measurements <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div id="custom-fields"></div>
+        </details>
+      </section>
+      <section class="result-panel" aria-labelledby="result-title" aria-busy="true" id="result-panel">
+        <div class="result-top">
+          <div>
+            <h2 id="result-title">Predicted speed</h2>
+            <div class="readout"><span id="result-value">—</span><span id="result-unit">m/s</span></div>
+            <p class="result-sub" id="result-sub">Loading measurements…</p>
+          </div>
+          <span class="contact-chip" id="contact-chip" hidden></span>
+        </div>
+        <div id="plot-group">
+          <div class="plot-label" id="plot-label">Flying 30 m speed (m/s)</div>
+          <div class="plot-box">
+            <svg id="plot" viewBox="0 0 520 168" role="img" aria-label="Recorded athlete measurements and fitted relationship"></svg>
+          </div>
+          <div class="x-label">First-contact knee angle (°)</div>
+          <div class="legend" aria-label="Chart legend">
+            <span><i class="point"></i>Athletes</span>
+            <span><i class="line"></i>Model fit</span>
+            <span><i class="marker"></i>Your estimate</span>
+          </div>
+        </div>
+        <p class="result-message" id="result-message" hidden></p>
+        <span id="announcement" class="sr-only" role="status" aria-live="polite"></span>
+      </section>
+    </div>
+    <section class="validation" aria-labelledby="validation-title">
+      <div class="section-title-row"><h2 id="validation-title">Model performance</h2><button type="button" id="validation-notes" class="text-button">How it’s measured</button></div>
+      <div class="metric-grid">
+        <div class="metric"><div class="metric-label">Athletes used</div><div class="metric-value" id="metric-n">—</div><p>Complete observations in this fit</p></div>
+        <div class="metric"><div class="metric-label">Cross-validation error</div><div class="metric-value" id="metric-mae">—</div><p>Mean absolute error on held-out athletes</p></div>
+        <div class="metric"><div class="metric-label">Variance explained</div><div class="metric-value" id="metric-r2">—</div><p>R² on the observations used to fit the model</p></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="model-notes" class="notes-dialog">
+    <div class="dialog-heading"><h2>Model notes</h2><button type="button" class="close-dialog" id="close-notes" aria-label="Close model notes">×</button></div>
+    <div class="notes-content">
+      <section><h3>What the tool estimates</h3><p>Each athlete contributes one row. Speed is the recorded average over the flying 30 m segment. “Knee 1” is assumed to be the first-contact measurement. The source labels the remaining angles as readings 2–5 and gives no gait-phase names for them.</p></section>
+      <section><h3>How the line is fitted</h3><p>The server fits a least-squares linear regression to observations with a value for the selected target and every selected input. When you add inputs, the chart shows the fitted speed or angle while holding those inputs at your entered values.</p><p>For a first-contact prediction, choose measurements available at contact. Enter angles in degrees using the same convention as the original measurements.</p></section>
+      <section><h3>How to read the error</h3><p>Leave-one-athlete-out validation predicts each athlete in turn using the remaining observations. The cross-validation error is the average absolute difference between those estimates and the measured values.</p><p id="baseline-note"></p></section>
+      <section><h3>Using the result</h3><p>R² measures the share of variation explained within the fitted data. Estimates apply within the measured input ranges. The association in this sample cannot establish how changing a player’s knee angle would affect their speed.</p></section>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,28 @@
+// One deidentified observation per athlete, transcribed from Book (2).pdf, page 1.
+export const seedRows = [
+  {"id":"A1","knee1":147,"knee2":152,"knee3":146,"knee4":152,"knee5":139,"time":2.8,"speed":10.71},
+  {"id":"A2","knee1":149,"knee2":152,"knee3":156,"knee4":147,"knee5":150,"time":3.2,"speed":9.37},
+  {"id":"A3","knee1":147,"knee2":148,"knee3":154,"knee4":159,"knee5":154,"time":3.07,"speed":9.77},
+  {"id":"A4","knee1":155,"knee2":153,"knee3":154,"knee4":156,"knee5":154,"time":3.1,"speed":9.67},
+  {"id":"A5","knee1":154,"knee2":152,"knee3":149,"knee4":157,"knee5":149,"time":3.4,"speed":8.82},
+  {"id":"A6","knee1":166,"knee2":163,"knee3":160,"knee4":159,"knee5":153,"time":3.4,"speed":8.82},
+  {"id":"A7","knee1":157,"knee2":158,"knee3":153,"knee4":160,"knee5":159,"time":3.3,"speed":9.09},
+  {"id":"A8","knee1":158,"knee2":154,"knee3":143,"knee4":149,"knee5":151,"time":3.33,"speed":9.009},
+  {"id":"A9","knee1":154,"knee2":151,"knee3":150,"knee4":155,"knee5":150,"time":3.7,"speed":8.11},
+  {"id":"A10","knee1":153,"knee2":158,"knee3":156,"knee4":157,"knee5":152,"time":3.57,"speed":8.4},
+  {"id":"A11","knee1":146,"knee2":159,"knee3":155,"knee4":145,"knee5":152,"time":3.5,"speed":8.57},
+  {"id":"A12","knee1":147,"knee2":152,"knee3":152,"knee4":151,"knee5":155,"time":3.15,"speed":9.52},
+  {"id":"A13","knee1":143,"knee2":147,"knee3":149,"knee4":145,"knee5":150,"time":3.0,"speed":10.0},
+  {"id":"A14","knee1":155,"knee2":157,"knee3":149,"knee4":155,"knee5":153,"time":3.27,"speed":9.17},
+  {"id":"A15","knee1":150,"knee2":157,"knee3":153,"knee4":156,"knee5":154,"time":3.01,"speed":9.96},
+  {"id":"A16","knee1":154,"knee2":152,"knee3":151,"knee4":148,"knee5":148,"time":3.38,"speed":8.87},
+  {"id":"A17","knee1":145,"knee2":148,"knee3":153,"knee4":146,"knee5":145,"time":2.98,"speed":10.06},
+  {"id":"A18","knee1":149,"knee2":152,"knee3":147,"knee4":155,"knee5":151,"time":3.35,"speed":8.95},
+  {"id":"A19","knee1":155,"knee2":153,"knee3":157,"knee4":151,"knee5":154,"time":3.09,"speed":9.7},
+  {"id":"A20","knee1":152,"knee2":153,"knee3":147,"knee4":148,"knee5":150,"time":3.48,"speed":8.62},
+  {"id":"A21","knee1":158,"knee2":158,"knee3":156,"knee4":158,"knee5":151,"time":3.4,"speed":8.82},
+  {"id":"A22","knee1":154,"knee2":152,"knee3":155,"knee4":153,"knee5":155,"time":3.21,"speed":9.34},
+  {"id":"A23","knee1":152,"knee2":149,"knee3":157,"knee4":152,"knee5":154,"time":3.0,"speed":10.0},
+  {"id":"A24","knee1":155,"knee2":154,"knee3":153,"knee4":151,"knee5":158,"time":3.5,"speed":8.57},
+  {"id":"A25","knee1":160,"knee2":158,"knee3":155,"knee4":159,"knee5":152,"time":3.6,"speed":8.33}
+];
